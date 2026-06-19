@@ -1,0 +1,603 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@keyframes shake-wrong {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    15% { transform: translate(-50%, -50%) rotate(-6deg); }
+    30% { transform: translate(-50%, -50%) rotate(6deg); }
+    45% { transform: translate(-50%, -50%) rotate(-6deg); }
+    60% { transform: translate(-50%, -50%) rotate(6deg); }
+    75% { transform: translate(-50%, -50%) rotate(-3deg); }
+    100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+/* aplicado no card quando cair em box errado */
+.shake-wrong {
+    animation: shake-wrong 380ms ease-in-out both;
+}
+
+/* sombra/vermelho no box errado */
+.dropzone.over-wrong {
+
+    background: rgba(255, 0, 0, 0.12) !important;
+    border-style: solid !important;
+    border-color: rgba(255, 0, 0, 0.75) !important;
+    box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.22);
+}
+
+
+:root {
+    --color-primary: #44F698;
+    --color-secondary: #FFFAFF;
+    --color-tertiary: #85c6f2b9;
+    --color-quaternary: #244D8C;
+    --color-quinary: #191716;
+    --color-senary: #1f6de3;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+}
+
+p {
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--color-secondary);
+    height: 100vh;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+header {
+    height: 20%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60%;
+    position: relative;
+}
+
+header .seta {
+    display: block;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 10px;
+    cursor: pointer;
+}
+header .seta:hover {
+    transform: scale(1.1);
+    transition: all 0.15s ease-in-out;
+}
+header section {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    z-index: 2;
+}
+
+header section div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+header section div p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-quinary);
+}
+
+header section h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+    color: var(--color-quinary);
+}
+
+header section div img {
+    height: 45px;
+    width: 45px;
+    object-fit: cover;
+    margin-right: 10px;
+    cursor: pointer;
+}
+header section div img:hover {
+    transform: scale(1.1);
+    transition: all 0.15s ease-in-out;
+}
+
+header .box2 {
+    height: 52px;
+    width: 250px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: solid 2px var(--color-quaternary);
+    color: var(--color-quaternary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    justify-content: space-around;
+}
+
+header div img {
+    height: 35px;
+    width: 35px;
+    object-fit: cover;
+    cursor: pointer;
+}
+header div img:hover {
+    transform: scale(1.1);
+    transition: all 0.15s ease-in-out;
+}
+
+main {
+    height: 60%;
+    width: 80%;
+    box-shadow: 0 5px 2px #0000003c;
+    margin: 0 auto;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+main img {
+    display: block;
+    margin: 0 auto;
+    width: 17%;
+    object-fit: cover;
+    position: absolute;
+    Z-index: 1;
+    filter: drop-shadow(0 0 10px #1f6de39c);
+}
+/* Áreas do corpo humano */
+
+.Cabeca {
+    height: 130px;
+    width: 109px;
+    border-radius: 50%;
+    position: absolute;
+    top: 8%;
+    margin: 0 auto;
+    Z-index: 2;
+    cursor: pointer;
+}
+.braçodireito {
+    height: 90px;
+    width: 30px;
+    top: 44%;
+    left: 45%;
+    margin: 0 auto;
+    Z-index: 3;
+    position: absolute;
+    transform: rotate(40deg);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.braçoesquerdo {
+    height: 90px;
+    width: 30px;
+    top: 44%;
+    right: 45%;
+    margin: 0 auto;
+    Z-index: 3;
+    position: absolute;
+    transform: rotate(-40deg);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.maoesquerda {
+    height: 42px;
+    width: 40px;
+    top: 59%;
+    left: 42%;
+    margin: 0 auto;
+    Z-index: 3;
+    position: absolute;
+    transform: rotate(40deg);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.maodireita {
+    height: 42px;
+    width: 40px;
+    top: 59%;
+    right: 42%;
+    margin: 0 auto;
+    Z-index: 3;
+    position: absolute;
+    transform: rotate(-40deg);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.Barriga {
+    height: 100px;
+    width: 50px;
+    top: 42%;
+    margin: 0 auto;
+    Z-index: 1;
+    position: absolute;
+    cursor: pointer;
+}
+.pernadireita {
+    height: 102px;
+    width: 30px;
+    top: 65%;
+    left: 47%;
+    Z-index: 3;
+    position: absolute;
+    transform: rotate(12deg);
+    cursor: pointer;
+}
+.pernaesquerda {
+    height: 102px;
+    width: 30px;
+    top: 65%;
+    right: 47%;
+    Z-index: 3;
+    position: absolute;
+    transform: rotate(-12deg);
+    cursor: pointer;
+}
+.pedireito{
+    height: 25px;
+    width: 45px;
+    top: 89%;
+    left: 45%;
+    Z-index: 4;
+    position: absolute;
+    transform: rotate(12deg);
+    cursor: pointer;
+}
+.peesquerdo{
+    height: 25px;
+    width: 45px;
+    top: 89%;
+    right: 45%;
+    Z-index: 3;
+    position: absolute;
+    transform: rotate(-12deg);
+    cursor: pointer;
+}
+.Box1 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 5%;
+    right: 20%;
+}
+.Box2 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 5%;
+    left: 20%;
+}
+.Box3 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 20%;
+    right: 20%;
+}
+.Box4 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 20%;
+    left: 20%;
+}
+.Box5 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 35%;
+    right: 20%;
+}
+.Box6 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 35%;
+    left: 20%;
+}
+.Box7 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 50%;
+    right: 20%;
+}
+.Box8 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 50%;
+    left: 20%;
+}
+.Box9 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 65%;
+    right: 20%;
+}
+.Box10 {
+    height: 50px;
+    width: 255px;
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+    border: dashed 1px var(--color-senary);
+    position: absolute;
+    bottom: 65%;
+    left: 20%;
+}
+.linha {
+    position: absolute;
+    bottom: 7%;
+    left: 40%;
+    width: 140px;
+    height: 60px;
+    border-left: 2px dashed #C8C8C8;
+    border-bottom: 2px dashed #C8C8C8;
+}
+
+.linha::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: -7px;
+    width: 10px;
+    height: 10px;
+    background: #BEBEBE;
+    border-radius: 50%;
+}
+
+.linha::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 8px;
+    height: 8px;
+    background: #C8C8C8;
+    border-radius: 50%;
+}
+footer {
+    height: 20%;
+    width: 80%;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+footer section {
+    height: 75%;
+    display: flex;
+    width: 40%;
+    background-color: var(--color-tertiary);
+    border-radius: 15px;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-evenly;
+}
+
+footer section img {
+    display: block;
+    height: 130px;
+    object-fit: cover;
+
+}
+button {
+    height: 60px;
+    width: 185px;
+    background-color: var(--color-quaternary);
+    border: none;
+    border-radius: 7px;
+    color: var(--color-secondary);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 20px;
+}   
+button:focus {
+    outline: none;
+    box-shadow: none;
+    border: 1px solid #ccc; 
+}
+button img {
+    height: 20px;
+    display: block;
+    object-fit: cover;
+}
+button:hover {
+    transform: scale(1.05);
+    transition: all 0.15s ease-in-out;
+}
+
+/* Overlay que aparece sobre a imagem com o nome em inglês */
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    border-radius: 15px;
+    justify-content: center;
+    background: rgba(0,0,0,0.35);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease-in-out;
+}
+.overlay.visible { opacity: 1; pointer-events: auto; }
+.overlay-text {
+    background: rgba(255,255,255,0.95);
+    color: var(--color-quaternary);
+    padding: 20px 36px;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06rem;
+}
+
+/* Drag & Drop */
+.draggable-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none; /* o card em si terá pointer-events habilitado */
+}
+
+.drag-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    pointer-events: auto;
+    z-index: 30;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-quaternary);
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+
+    user-select: none;
+    cursor: grab;
+    box-shadow: none;
+
+    white-space: nowrap;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* quando estiver encaixado no box, só mantém a escrita (não quebra o layout) */
+.dropzone .drag-card {
+    position: static;
+    transform: none;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    /* crucial para ellipsis funcionar dentro de layout flex */
+    min-width: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+
+
+/* durante o hover, NÃO deixar o box “pintar” (evita caixa e escrita sobreposta) */
+.dropzone.over-correct,
+.dropzone.over-wrong {
+    background: transparent !important;
+}
+
+/* no acerto, aí sim preenche e mantém o card dentro */
+.dropzone.box-filled {
+    background: rgba(68, 246, 152, 0.16);
+}
+
+
+
+.dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    text-align: center;
+
+    /* garante que o filho possa truncar sem expandir o box */
+    min-width: 0;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.dropzone.over {
+    border-style: solid !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(68, 246, 152, 0.25);
+}
+
+.box-filled {
+    background: rgba(68, 246, 152, 0.16);
+    border-style: solid !important;
+    border-color: var(--color-primary) !important;
+}
+

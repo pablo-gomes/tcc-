@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+    <main>
+        <section class="Containerleft">
+            <img src="../img/logo.png" alt="" class="logo">
+            <h1>Olá, estudante</h1>
+            <p><span>Aprimore seu inglês</span> todos os dias.<br>Pratique, aprenda e torne-se fluente<br> mais rápido com
+                nossa plataforma.</p>
+            <img src="../img/dino.png" alt="" class="dino">
+        </section>
+        <section class="containerright">
+            <form>  
+                <h1>Bem vindo de volta!</h1>
+                <h2>Login</h2>
+
+                <input type="text" placeholder="Nome">
+                <div class="password-wrap">
+                    <input id="senha" type="password" placeholder="Senha">
+                    <img id="toggleSenhaIcon" class="toggle-senha" src="../img/olho.png" alt="Mostrar senha" title="Mostrar senha">
+                </div>
+
+                <button type="button" onclick="window.location.href='home_aluno.html'">Login</button>
+
+
+                <p>Não tem uma conta? <a href="../professor/cadastro_aluno.html">Cadastre-se</a></p>
+                <a href="/">Esqueci minha senha</a>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const senhaInput = document.getElementById('senha');
+        const dino = document.querySelector('.dino');
+        const toggleSenhaIcon = document.getElementById('toggleSenhaIcon');
+
+
+        function setDinoEstado() {
+            if (!dino || !senhaInput) return;
+
+            const temValor = senhaInput.value.length > 0;
+            const estaMostrando = senhaInput.type === 'text';
+
+            if (estaMostrando) {
+                dino.src = '../img/dino espiando.png';
+            } else {
+                dino.src = temValor ? '../img/dinosenha.png' : '../img/dino.png';
+            }
+        }
+
+        if (senhaInput) {
+            senhaInput.addEventListener('input', () => {
+                setDinoEstado();
+            });
+
+            senhaInput.addEventListener('blur', () => {
+                setDinoEstado();
+            });
+
+            // estado inicial
+            setDinoEstado();
+        }
+
+        if (senhaInput && toggleSenhaIcon) {
+            toggleSenhaIcon.addEventListener('click', () => {
+                const vaiMostrarSenha = senhaInput.type === 'password';
+
+                senhaInput.type = vaiMostrarSenha ? 'text' : 'password';
+                toggleSenhaIcon.src = vaiMostrarSenha ? '../img/olhox.png' : '../img/olho.png';
+                toggleSenhaIcon.title = vaiMostrarSenha ? 'Ocultar senha' : 'Mostrar senha';
+
+                setDinoEstado();
+            });
+        }
+    </script>
+
+
+</body>
+</html>

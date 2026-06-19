@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corpo Humano</title>
+    <link rel="stylesheet" href="css/atividade_1.css">
+</head>
+
+<body>
+    <header>
+        <img src="../../img/seta.png" alt="" class="seta">
+        <section>
+            <h1>Corpo Humano</h1>
+            <div>
+                <img src="../../img/audio.png" alt="">
+                <p>Ouça e clique na parte do corpo!</p>
+            </div>
+        </section>
+        <div class="box2">
+            <img src="../../img/categoria1.png" alt="">
+            <p>Modo Aprendiz Guiado</p>
+        </div>
+    </header>
+    <main>
+        <img src="../../img/criança.png" alt="">
+        <!-- Overlay que mostra o nome do membro em inglês -->
+
+        <!-- Cartões arrastáveis (ficam “vazios” inicialmente; preenche ao clicar no membro) -->
+        <div class="draggable-layer" id="draggableLayer" aria-hidden="false"></div>
+
+        <div class="Cabeca"></div>
+        <div class="braçodireito"></div>
+        <div class="braçoesquerdo"></div>
+        <div class="maoesquerda"></div>
+        <div class="maodireita"></div>
+        <div class="Barriga"></div>
+        <div class="pernadireita"></div>
+        <div class="pernaesquerda"></div>
+        <div class="pedireito"></div>
+        <div class="peesquerdo"></div>
+
+        <!-- Drops (Box1..Box10) -->
+        <div class="Box1 dropzone" data-box="1"></div>
+        <div class="Box2 dropzone" data-box="2"></div>
+        <div class="Box3 dropzone" data-box="3"></div>
+        <div class="Box4 dropzone" data-box="4"></div>
+        <div class="Box5 dropzone" data-box="5"></div>
+        <div class="Box6 dropzone" data-box="6"></div>
+        <div class="Box7 dropzone" data-box="7"></div>
+        <div class="Box8 dropzone" data-box="8"></div>
+        <div class="Box9 dropzone" data-box="9"></div>
+        <div class="Box10 dropzone" data-box="10"></div>
+    </main>
+    <footer>
+        <section>
+            <img src="../../img/dinoatividade.png" alt="">
+            <p>Muito bem! Vamos continuar aprendendo!</p>
+        </section>
+        <button><img src="../../img/seta1.png" alt=""> Próximo</button>
+    </footer>
+</body>
+
+<script>
+    // =========================
+    // PARTES DO CORPO
+    // =========================
+
+    const cabeca = document.querySelector('.Cabeca');
+    const bracoDireito = document.querySelector('.braçodireito');
+    const bracoEsquerdo = document.querySelector('.braçoesquerdo');
+    const maoEsquerda = document.querySelector('.maoesquerda');
+    const maoDireita = document.querySelector('.maodireita');
+    const barriga = document.querySelector('.Barriga');
+    const pernaDireita = document.querySelector('.pernadireita');
+    const pernaEsquerda = document.querySelector('.pernaesquerda');
+    const peDireito = document.querySelector('.pedireito');
+    const peEsquerdo = document.querySelector('.peesquerdo');
+
+    // =========================
+    // CONFIGURAÇÃO DOS MEMBROS
+    // =========================
+
+    const memberToCard = {
+        Cabeca: {
+            text: 'HEAD',
+            box: 10
+        },
+        'braçodireito': {
+            text: 'RIGHT ARM',
+            box: 7
+        },
+        'braçoesquerdo': {
+            text: 'LEFT ARM',
+            box: 8
+        },
+        'maoesquerda': {
+            text: 'LEFT HAND',
+            box: 6
+        },
+        'maodireita': {
+            text: 'RIGHT HAND',
+            box: 5
+        },
+        'Barriga': {
+            text: 'BELLY',
+            box: 9
+        },
+        'pernadireita': {
+            text: 'RIGHT LEG',
+            box: 5
+        },
+        'pernaesquerda': {
+            text: 'LEFT LEG',
+            box: 4
+        },
+        'pedireito': {
+            text: 'RIGHT FOOT',
+            box: 1
+        },
+        'peesquerdo': {
+            text: 'LEFT FOOT',
+            box: 2
+        }
+    };
+
+    const draggableLayer =
+        document.getElementById('draggableLayer');
+
+    // =========================
+    // CRIA CARD
+    // =========================
+
+    function makeCard({ text, box }) {
+
+        const id = `card-${box}`;
+
+        if (document.getElementById(id)) return;
+
+        const card = document.createElement('div');
+
+        card.className = 'drag-card';
+        card.id = id;
+        card.draggable = true;
+
+        card.dataset.box = box;
+        card.textContent = text;
+
+
+        card.style.background = '#ffffff';
+        card.style.borderRadius = '20px';
+        card.style.padding = '20px 45px';
+
+        card.style.fontSize = '40px';
+        card.style.fontWeight = '700';
+        card.style.color = '#29539B';
+
+        card.style.boxShadow =
+            '0 5px 15px rgba(0,0,0,.15)';
+
+        card.style.cursor = 'grab';
+        card.style.zIndex = '999';
+
+        draggableLayer.appendChild(card);
+
+        card.addEventListener('dragstart', (e) => {
+
+            e.dataTransfer.setData(
+                'text/plain',
+                card.id
+            );
+
+            e.dataTransfer.effectAllowed = 'move';
+
+        });
+
+    }
+
+    // =========================
+    // ENCAIXA NO BOX CORRETO
+    // =========================
+
+    function setBoxFilled(box, cardId) {
+
+        const dropEl = document.querySelector(
+            `.dropzone[data-box="${box}"]`
+        );
+
+        if (!dropEl) return;
+
+        const card =
+            document.getElementById(cardId);
+
+        if (!card) return;
+
+        dropEl.innerHTML = '';
+
+        // Remove aparência de caixa
+        card.style.background = 'transparent';
+        card.style.boxShadow = 'none';
+        card.style.padding = '0';
+        card.style.borderRadius = '0';
+
+        // Importante: quando está dentro do box, centralizar e permitir ellipsis
+        card.style.position = 'static';
+        card.style.transform = 'none';
+        card.style.left = 'auto';
+        card.style.top = 'auto';
+        card.style.width = '100%';
+
+        // Centralização garantida no container do card
+        card.style.display = 'flex';
+        card.style.alignItems = 'center';
+        card.style.justifyContent = 'center';
+
+        // Abreviação se o texto for grande
+        // min-width:0 é importante para o ellipsis em layout flex
+        card.style.minWidth = '0';
+        card.style.whiteSpace = 'nowrap';
+        card.style.overflow = 'hidden';
+        card.style.textOverflow = 'ellipsis';
+        card.style.maxWidth = '100%';
+
+
+        card.style.fontSize = '26px';
+        card.style.fontWeight = '700';
+
+        card.draggable = false;
+
+        dropEl.appendChild(card);
+
+        dropEl.classList.add('box-filled');
+    }
+
+    // =========================
+    // HIGHLIGHTS
+    // =========================
+
+    function clearAllHighlights() {
+
+        document
+            .querySelectorAll('.dropzone')
+            .forEach((dz) => {
+
+                dz.classList.remove(
+                    'over-correct'
+                );
+
+                dz.classList.remove(
+                    'over-wrong'
+                );
+
+            });
+
+    }
+
+    // =========================
+    // DROPZONES
+    // =========================
+
+    document
+        .querySelectorAll('.dropzone')
+        .forEach((dz) => {
+
+            dz.addEventListener(
+                'dragover',
+                (e) => {
+
+                    e.preventDefault();
+
+                    const box =
+                        Number(dz.dataset.box);
+
+                    const cardId =
+                        e.dataTransfer.getData(
+                            'text/plain'
+                        );
+
+                    const card =
+                        document.getElementById(
+                            cardId
+                        );
+
+                    if (!card) return;
+
+                    const expectedBox =
+                        Number(card.dataset.box);
+
+                    clearAllHighlights();
+
+                    if (
+                        expectedBox === box
+                    ) {
+
+                        dz.classList.add(
+                            'over-correct'
+                        );
+
+                    } else {
+
+                        dz.classList.add(
+                            'over-wrong'
+                        );
+
+                    }
+
+                }
+            );
+
+            dz.addEventListener(
+                'drop',
+                (e) => {
+
+                    e.preventDefault();
+
+                    const box =
+                        Number(dz.dataset.box);
+
+                    const cardId =
+                        e.dataTransfer.getData(
+                            'text/plain'
+                        );
+
+                    const card =
+                        document.getElementById(
+                            cardId
+                        );
+
+                    if (!card) return;
+
+                    const expectedBox =
+                        Number(card.dataset.box);
+
+                    clearAllHighlights();
+
+                    // ERRADO
+                    if (
+                        expectedBox !== box
+                    ) {
+
+                        // deixa o box vermelho no momento do drop
+                        dz.classList.add('over-wrong');
+
+                        // chacoalha o card
+                        card.classList.remove('shake-wrong');
+                        // força reflow para reiniciar animação
+                        void card.offsetWidth;
+                        card.classList.add('shake-wrong');
+
+                        draggableLayer.appendChild(
+                            card
+                        );
+
+                        card.style.position =
+                            'absolute'; 
+
+                        card.style.left = '50%';
+
+                        card.style.top = '50%';
+
+                        card.style.transform =
+                            'translate(-50%, -50%)';
+
+                        return;
+                    }
+
+                    // CERTO
+                    setBoxFilled(
+                        box,
+                        cardId
+                    );
+
+                    // força atualização de layout para garantir ellipsis/truncamento
+                    // quando o texto é muito grande.
+                    void card.offsetWidth;
+
+
+                }
+            );
+
+        });
+
+    // =========================
+    // CLIQUE NAS PARTES
+    // =========================
+
+    function wireMember(
+        element,
+        memberKey
+    ) {
+
+        element.addEventListener(
+            'click',
+            () => {
+
+                const cfg =
+                    memberToCard[
+                    memberKey
+                    ];
+
+                if (!cfg) return;
+
+                makeCard(cfg);
+
+            }
+        );
+
+    }
+
+    wireMember(
+        cabeca,
+        'Cabeca'
+    );
+
+    wireMember(
+        bracoDireito,
+        'braçodireito'
+    );
+
+    wireMember(
+        bracoEsquerdo,
+        'braçoesquerdo'
+    );
+
+    wireMember(
+        maoEsquerda,
+        'maoesquerda'
+    );
+
+    wireMember(
+        maoDireita,
+        'maodireita'
+    );
+
+    wireMember(
+        barriga,
+        'Barriga'
+    );
+
+    wireMember(
+        pernaDireita,
+        'pernadireita'
+    );
+
+    wireMember(
+        pernaEsquerda,
+        'pernaesquerda'
+    );
+
+    wireMember(
+        peDireito,
+        'pedireito'
+    );
+
+    wireMember(
+        peEsquerdo,
+        'peesquerdo'
+    );
+
+</script>
+
+</html>

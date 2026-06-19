@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="../css/cadastro.css">
+</head>
+
+<body>
+    <main>
+        <section class="Containerleft">
+            <img src="../img/logo.png" alt="" class="logo">
+            <h1>Olá, Professor</h1>
+            <p><span>Aprimore seu inglês</span> todos os dias.<br>Pratique, aprenda e torne-se fluente<br> mais rápido
+                com
+                nossa plataforma.</p>
+            <img src="../img/dino2.png" alt="" class="dino">
+        </section>
+        <section class="containerright">
+            <form>
+                <h1>Cadastre seu aluno!</h1>
+                <h2>Cadastro</h2>
+
+                <input type="text" placeholder="Nome">
+                <input type="text" placeholder="E-mail">
+                <div class="password-wrap">
+                    <input id="senha" type="password" placeholder="Senha">
+                    <img id="toggleSenhaIcon" class="toggle-senha" src="../img/olho.png" alt="Mostrar senha" title="Mostrar senha">
+                </div>
+
+                <button type="button" onclick="window.location.href='../aluno/login_aluno.html'">Cadastrar</button>
+
+                <p>Ja tem uma conta? <a href="../aluno/login_aluno.html">Fazer login</a></p>
+            </form>
+        </section>
+    </main>
+    <script>
+        const senhaInput = document.getElementById('senha');
+        const dino = document.querySelector('.dino');
+        const toggleSenhaIcon = document.getElementById('toggleSenhaIcon');
+
+
+        function setDinoDigitando(isDigitando, estaMostrandoSenha) {
+            if (!dino) return;
+            if (estaMostrandoSenha) {
+                dino.src = '../img/dino espiando2.png';
+                return;
+            }
+            dino.src = isDigitando ? '../img/dinosenha2.png' : '../img/dino2.png';
+        }
+
+
+        if (senhaInput) {
+            senhaInput.addEventListener('input', () => {
+                setDinoDigitando(
+                    senhaInput.value.length > 0,
+                    senhaInput.type === 'text'
+                );
+            });
+
+            senhaInput.addEventListener('blur', () => {
+                setDinoDigitando(
+                    senhaInput.value.length > 0,
+                    senhaInput.type === 'text'
+                );
+            });
+
+        }
+
+        if (senhaInput && toggleSenhaIcon) {
+            toggleSenhaIcon.addEventListener('click', () => {
+                const isPassword = senhaInput.type === 'password';
+                senhaInput.type = isPassword ? 'text' : 'password';
+                toggleSenhaIcon.src = isPassword ? '../img/olhox.png' : '../img/olho.png';
+                toggleSenhaIcon.title = isPassword ? 'Ocultar senha' : 'Mostrar senha';
+
+                setDinoDigitando(
+                    senhaInput.value.length > 0,
+                    senhaInput.type === 'text'
+                );
+            });
+
+        }
+    </script>
+
+</body>
+
+</html>

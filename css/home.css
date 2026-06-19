@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #44F698;
+    --color-secondary: #FFFAFF;
+    --color-tertiary: #85c6f2b9;
+    --color-quaternary: #244D8C;
+    --color-quinary: #191716;
+    --color-senary: #1f6de3;
+}
+
+body {
+    background-color: var(--color-secondary);
+    height: 100vh;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+
+h1 {
+    color: var(--color-quinary);
+    font-family: 'Poppins', sans-serif;
+}
+
+p {
+    color: var(--color-quinary);
+}
+
+aside {
+    background-color: var(--color-secondary);
+    height: 100%;
+    width: 18%;
+    transition: width 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-right: 2px solid #0000001f;
+    flex: 0 0 auto;
+}
+
+.cabeca-nav {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 55%;
+}
+
+.cabeca-nav i{
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.cabeca-nav i:hover {
+    color: var(--color-senary);
+    transition: all 0.15s ease-in-out;
+}
+
+.logo {
+    width: 100px;
+    height: 38.8px;
+    top: 10%;
+    cursor: pointer;
+}
+.logo:hover{
+    transform: scale(1.05);
+    transition: all 0.15s ease-in-out;
+}
+
+nav {
+    height: 45%;
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-quinary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    display: inline-block;
+    transition: all 0.15s ease-in-out;
+}
+
+nav .linha {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+nav .linha:hover {
+    background-color: rgba(133, 198, 242, 0.7);
+}
+
+nav a img {
+    width: 30px;
+    height: 30px;
+    margin: 0 20px 0 0;
+    margin-bottom: -4px;
+}
+
+nav i {
+    font-size: 1.5rem;
+}
+
+main {
+    background-color: var(--color-secondary);
+    height: 100%;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Seção da foto de perfil e da mensagem */
+
+header {
+    height: 12%;
+    width: 85%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1% auto;
+}
+
+header .box1 {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--color-secondary);
+}
+
+header .fi-br-user {
+    background-color: rgba(133, 198, 242, 0.95);
+    color: #ffffff;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+header .box1 h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+}
+header .box1 h1 span {
+    color: var(--color-quaternary);
+}
+header .box1 p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+/* Seção do mascote e da barra de progresso */
+
+section {
+    display: flex;
+    justify-content: space-between;
+    height: 33%;
+    width: 85%;
+    margin: 0 auto;
+    position: relative;
+}
+
+section p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+section .box2 {
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+    height: 100%;
+    width: 60%;
+}
+
+.box2 .info {
+    display: flex;
+    height: 80%;
+    width: 100%;
+    background-color: var(--color-tertiary);
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+
+.box2 .info img {
+    height: 120px;
+    width: 120px;
+    border-radius: 50%;
+    border: solid 2px var(--color-secondary);
+}
+
+.info div {
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 55%;
+    gap: 8px;
+    
+}
+
+.info div h1,
+h2,
+span {
+    font-family: 'Poppins', sans-serif;
+}
+
+.info div h2 {
+    color: var(--color-quaternary);
+    font-size: 1.1rem;
+}
+.info div h1 {
+    font-size: 1.8rem;
+}
+
+.info div button {
+    height: 130%;
+    width: 30%;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background-color: var(--color-quaternary);
+    border: none;
+    border-radius: 7px;
+    color: var(--color-secondary);
+    cursor: pointer;
+}
+
+.info div button:hover {
+    transform: scale(1.05);
+    transition: all 0.15s ease-in-out;
+}
+
+.info div progress {
+    width: 100%;
+    height: 10px;
+    border: none;
+    overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+    background-color: var(--color-secondary);
+    border-radius: 4px;
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--color-quaternary);
+    border-radius: 4px;
+}
+
+form {
+    display: flex;
+    margin-top: 12px;
+    justify-content: space-between;
+}
+
+/* Mascote */
+
+.dino {
+    position: absolute;
+    height: 170px;
+    right: 10%;
+    bottom: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.dino--pulo:active {
+    transform: scale(1.3);
+}
+
+/* Categorias */
+
+.box3 {
+    height: 40%;
+    width: 85%;
+    margin: 0 auto;
+}
+
+.flexbox {
+    height: 50%;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    padding: 5px 0 5px 0;
+    
+}
+
+.flexbox div{
+    height: 100%;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: var(--color-secondary);
+    border: solid 2px #0000001f;
+    border-radius: 10px;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.flexbox div:hover{
+    border: solid 2px var(--color-quaternary);
+}
+
+.flexbox div:active{
+    transform: scale(0.90);
+    transition: all 0.3s ease-in-out;
+}
+
+.flexbox div img{
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+}
+
+.box3 h1{
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+/* Barra de navegação minimizada */
+
+aside.aside--minimizado {
+    width: 70px;
+    transition: width 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+}
+
+aside.aside--minimizado nav {
+    width: 100%;
+}
+
+aside.aside--minimizado nav a {
+    font-size: 0;
+}
+
+aside.aside--minimizado .logo {
+    display: none;
+}
+
+aside.aside--minimizado .cabeca-nav {
+    display: flex;
+    justify-content: center;
+    top: 60px;
+}
+
+aside.aside--minimizado nav .linha {
+    padding: 2px;
+    justify-content: center;
+    background-color: transparent;
+    transform: scale(1.02);
+    gap: 0;
+}
+
+aside.aside--minimizado nav .linha:hover {
+    background-color: transparent;
+    transform: scale(1.1);
+    color: var(--color-senary);
+}

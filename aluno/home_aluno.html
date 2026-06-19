@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css'>
+</head>
+
+
+<body>
+    <aside id="sidebar">
+        <div class="cabeca-nav">
+            <img src="../img/logo2.png" class="logo" href="home.html">
+            <i class="fi fi-br-menu-burger" id="sidebarMinimizar"></i>
+        </div>
+        <nav>
+            <a href="#Inicio">
+                <div class="linha">
+                    <i class="fi fi-br-home"></i>
+                    <span>Início</span>
+                </div>
+            </a>
+            <a href="#Atividade">
+                <div class="linha">
+                    <i class="fi fi-br-puzzle-pieces"></i>
+                    <span>Atividade</span>
+                </div>
+            </a>
+            <a href="#Desempenho">
+                <div class="linha">
+                    <i class="fi fi-br-chart-simple"></i>
+                    <span>Desempenho</span>
+                </div>
+            </a>
+            <a href="#Perfil">
+                <div class="linha">
+                    <i class="fi fi-br-user"></i>
+                    <span>Perfil</span>
+                </div>
+            </a>
+            <a href="#Configurações">
+                <div class="linha">
+                    <i class="fi fi-br-settings"></i>
+                    <span>Configurações</span>
+                </div>
+            </a>
+        </nav>
+    </aside>
+    <main>
+
+        <header>
+            <div class="box1">
+                <h1>Olá, <span>User</span>👋</h1>
+                <p>Vamos aprender inglês hoje?</p>
+            </div>
+            <i class="fi fi-br-user"></i>
+        </header>
+
+        <section>
+            <div class="box2">
+                <p>Escolha uma atividade para continuar sua jornada.</p>
+                <div class="info">
+                    <img src="../img/categoria1.png" alt="">
+                    <div>
+                        <h2>Continue de onde parou</h2>
+                        <h1>Corpo Humano</h1>
+                        <progress value="70" max="90"></progress>
+                        <form>
+                            <span>70% concluido</span>
+                            <button type="button" onclick="window.location.href='../modulos/modulo_corpohumano/atividade_1.html'">Continuar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <img id="dino" src="../img/dinooriginal.png" alt="" class="dino" style="cursor:pointer;">
+        </section>
+
+        <div class="box3">
+            <h1>Categorias</h1>
+            
+            <div class="flexbox">
+                <div>
+                    <img src="../img/categoria1.png" alt="">
+                    Corpo Humano
+                </div>
+                <div>
+                    <img src="../img/categoria2.png" alt="">
+                    Cores
+                </div>
+                <div>
+                    <img src="../img/categoria3.png" alt="">
+                    Animais
+                </div>
+            </div>
+            <div class="flexbox">
+                <div>
+                    <img src="../img/categoria4.png" alt="">
+                    Emoções
+                </div>
+                <div>
+                    <img src="../img/categoria5.png" alt="">
+                    Frutas
+                </div>
+                <div>
+                    <img src="../img/categoria6.png" alt="">
+                    Casa
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const btnMinimizar = document.getElementById('sidebarMinimizar');
+
+    if (sidebar && btnMinimizar) {
+        btnMinimizar.addEventListener('click', () => {
+            sidebar.classList.toggle('aside--minimizado');
+        });
+    }
+</script>
+
+</body>
+
+</html>
